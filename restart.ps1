@@ -1,0 +1,2 @@
+$connections = Get-NetTCPConnection -LocalPort 8787 -ErrorAction SilentlyContinue; if ($connections) { $connections | Select-Object -ExpandProperty OwningProcess -Unique | Where-Object { $_ -ne 0 } | ForEach-Object { Stop-Process -Id $_ -Force } };
+Start-Process -FilePath "bun" -ArgumentList @("run", "api") -WorkingDirectory "D:\Work\WikiHistory"  -WindowStyle Hidden
